@@ -161,6 +161,8 @@ def translate_text(text: str, source_lang: str, target_lang: str) -> str:
     messages = [{"role": "user", "content": prompt}]
 
     import torch
+import utils.transport
+import utils.session
     tokenized = _tokenizer.apply_chat_template(
         messages, tokenize=True, add_generation_prompt=True, return_tensors="pt"
     ).to(_model.device)
